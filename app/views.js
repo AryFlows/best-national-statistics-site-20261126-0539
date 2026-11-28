@@ -91,6 +91,74 @@ export function drawBarChart(canvas, series, color = ACCENT) {
   canvas.setAttribute("aria-label", series.title + " " + series.years.join(", "));
 }
 
+// Grafik batang mendatar untuk perbandingan antarkelompok (mis. pulau).
+// Setiap baris: label di kiri, batang di tengah, nilai di kanan.
+export function drawHBarChart(canvas, rows, color = ACCENT) {
+  const { ctx, width, height } = setupCanvas(canvas);
+  const labelW = 168;
+  const valueW = 132;
+  const padT = 12;
+  const padB = 10;
+  const gap = 10;
+  const plotW = width - labelW - valueW;
+  const max = Math.max(...rows.map((r) => r.value));
+  const rowH = (height - padT - padB - gap * (rows.length - 1)) / rows.length;
+  const barH = Math.min(26, rowH * 0.62);
+  rows.forEach((row, i) => {
+    const y = padT + i * (rowH + gap);
+    const midY = y + rowH / 2;
+    ctx.fillStyle = INK;
+    ctx.font = "13px system-ui, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText(row.label, labelW - 10, midY + 4);
+    const w = Math.max((plotW * row.value) / max, 2);
+    ctx.fillStyle = i === 0 ? WARM : color;
+    ctx.beginPath();
+    ctx.roundRect(labelW, midY - barH / 2, w, barH, [0, 4, 4, 0]);
+    ctx.fill();
+    ctx.fillStyle = INK;
+    ctx.font = "bold 12px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(row.valueText, labelW + w + 8, midY + 4);
+  });
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", rows.map((r) => r.label + " " + r.valueText).join(", "));
+}
+
+// Grafik batang berkelompok: dua deret berdampingan per tahun (mis. ekspor vs impor).
+export function drawGroupedBarChart(canvas, first, second, firstColor = ACCENT, secondColor = BLUE) {
+  const { ctx, width, height } = setupCanvas(canvas);
+  const all = [...first.values, ...second.values];
+  const min = 0;
+  const max = niceMax(all);
+  const area = drawAxes(ctx, width, height, first.years, max, min, first.unit);
+  const slot = area.plotW / first.values.length;
+  const barW = Math.min(30, slot * 0.3);
+  first.values.forEach((value, i) => {
+    const cx = area.padL + slot * i + slot / 2;
+    const pair = [
+      { v: value, color: firstColor, x: cx - barW - 2 },
+      { v: second.values[i], color: secondColor, x: cx + 2 }
+    ];
+    pair.forEach(({ v, color, x }) => {
+      const h = (area.plotH * (v - min)) / (max - min);
+      const y = area.padT + area.plotH - h;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(x, y, barW, h, [4, 4, 0, 0]);
+      ctx.fill();
+    });
+    ctx.fillStyle = INK;
+    ctx.font = "bold 11px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    const yTop = (v) => area.padT + area.plotH - (area.plotH * (v - min)) / (max - min) - 6;
+    ctx.fillText(formatNumber(value, 0), cx - barW / 2 - 2, yTop(value));
+    ctx.fillText(formatNumber(second.values[i], 0), cx + barW / 2 + 2, yTop(second.values[i]));
+  });
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", first.title + " dan " + second.title + " " + first.years.join(", "));
+}
+
 // Grafik garis untuk satu deret tahunan.
 export function drawLineChart(canvas, series, color = BLUE) {
   const { ctx, width, height } = setupCanvas(canvas);

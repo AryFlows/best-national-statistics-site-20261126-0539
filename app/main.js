@@ -8,10 +8,13 @@ import {
   AGE_GROUPS,
   TOP_EXPORTS,
   PROVINCES,
+  islandTotals,
   formatNumber
 } from "./data.js";
 import {
   drawBarChart,
+  drawHBarChart,
+  drawGroupedBarChart,
   drawLineChart,
   drawDonutChart,
   donutLegend,
@@ -21,6 +24,9 @@ import {
 } from "./views.js";
 
 const $ = (id) => document.getElementById(id);
+
+// ---- Pahlawan: grafik pertumbuhan PDB di kartu dasbor -----------------------
+drawBarChart($("chart-hero-gdp"), SERIES.gdpGrowth);
 
 // ---- Beranda: kartu angka kunci -------------------------------------------
 $("stat-grid").innerHTML = keyStatCards(KEY_STATS);
@@ -106,6 +112,31 @@ renderYear(2024);
 // ---- Perdagangan: batang ekspor vs impor ------------------------------------
 drawBarChart($("chart-exports"), SERIES.exports, "#0e7a6d");
 drawBarChart($("chart-imports"), SERIES.imports, "#2563a8");
+
+// ---- Perdagangan: ekspor vs impor berdampingan, neraca terlihat ------------
+drawGroupedBarChart($("chart-trade"), SERIES.exports, SERIES.imports, "#0e7a6d", "#2563a8");
+
+// ---- Harga: grafik batang inflasi tahunan ------------------------------------
+drawBarChart($("chart-inflation"), SERIES.inflation, "#d97706");
+
+// ---- Kemiskinan: tren garis 2019-2024 ----------------------------------------
+drawLineChart($("chart-poverty"), SERIES.poverty, "#b3402e");
+
+// ---- Pulau: batang mendatar + daftar angka ------------------------------------
+const islands = islandTotals();
+drawHBarChart(
+  $("chart-islands"),
+  islands.map((t) => ({
+    label: t.name,
+    value: t.pop,
+    valueText: `${formatNumber(t.pop, 1)} jt · ${formatNumber(t.share, 1)}%`
+  }))
+);
+$("island-list").innerHTML = islands
+  .map(
+    (t) => `<div><dt>${t.name} (${t.count} provinsi)</dt><dd><strong>${formatNumber(t.pop, 2)} juta · ${formatNumber(t.share, 1)}% · ${formatNumber(t.density, 0)}/km²</strong></dd></div>`
+  )
+  .join("");
 
 $("export-list").innerHTML = TOP_EXPORTS.map(
   (e) => `<li><span>${e.commodity}</span><strong>US$${formatNumber(e.value, 1)} miliar</strong></li>`

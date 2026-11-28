@@ -27,7 +27,9 @@ export const KEY_STATS = [
   { id: "hdi", label: "Indeks Pembangunan Manusia", value: 75.02, unit: "skor 0-100", year: 2024, source: "BPS", delta: "naik dari 74,39", note: "Kategori tinggi" },
   { id: "exports", label: "Ekspor", value: 264.7, unit: "miliar US$", year: 2024, source: "BPS", delta: "surplus US$31,0 miliar", note: "Impor US$233,7 miliar" },
   { id: "exchange", label: "Nilai tukar rupiah", value: 15800, unit: "Rp / US$", year: 2024, source: "Bank Indonesia", delta: "rata-rata tahunan", note: "Sekitar Rp15.800 per dolar AS" },
-  { id: "inflationTarget", label: "Sasaran inflasi BI", value: 2.5, unit: "% ± 1 poin", year: 2024, source: "Bank Indonesia", delta: "inflasi 1,57% di bawah sasaran", note: "Sasaran 2024: 2,5% ± 1%" }
+  { id: "inflationTarget", label: "Sasaran inflasi BI", value: 2.5, unit: "% ± 1 poin", year: 2024, source: "Bank Indonesia", delta: "inflasi 1,57% di bawah sasaran", note: "Sasaran 2024: 2,5% ± 1%" },
+  { id: "tradeBalance", label: "Neraca dagang", value: 31.0, unit: "miliar US$ surplus", year: 2024, source: "BPS", delta: "surplus tahun ke-5 beruntun", note: "Ekspor US$264,7 miliar; impor US$233,7 miliar" },
+  { id: "workingAge", label: "Penduduk usia produktif", value: 68.6, unit: "% penduduk", year: 2024, source: "BPS", delta: "usia 15-64 tahun", note: "Rasio ketergantungan 46 per 100" }
 ];
 
 // Deret tahunan 2019-2024. Setiap deret: label, satuan, sumber, nilai per tahun.
@@ -162,6 +164,41 @@ export function totalPopulation() {
 
 export function provinceDensity(p) {
   return Math.round((p.pop * 1000000) / p.area);
+}
+
+// Kepulauan: tiap pulau dijumlahkan dari PROVINCES di atas, jadi angka
+// pulau selalu konsisten dengan tabel 38 provinsi. Luas dijumlahkan sama.
+export const ISLANDS = [
+  { name: "Jawa", provinces: ["Jawa Barat", "Jawa Timur", "Jawa Tengah", "Banten", "DKI Jakarta", "DI Yogyakarta"] },
+  { name: "Sumatera", provinces: ["Sumatera Utara", "Lampung", "Sumatera Selatan", "Riau", "Sumatera Barat", "Aceh", "Jambi", "Kepulauan Riau", "Bengkulu", "Kep. Bangka Belitung"] },
+  { name: "Sulawesi", provinces: ["Sulawesi Selatan", "Sulawesi Tengah", "Sulawesi Tenggara", "Sulawesi Utara", "Sulawesi Barat", "Gorontalo"] },
+  { name: "Kalimantan", provinces: ["Kalimantan Barat", "Kalimantan Selatan", "Kalimantan Timur", "Kalimantan Tengah", "Kalimantan Utara"] },
+  { name: "Bali dan Nusa Tenggara", provinces: ["Bali", "Nusa Tenggara Barat", "Nusa Tenggara Timur"] },
+  { name: "Papua", provinces: ["Papua Pegunungan", "Papua Tengah", "Papua", "Papua Barat Daya", "Papua Barat", "Papua Selatan"] },
+  { name: "Maluku", provinces: ["Maluku", "Maluku Utara"] }
+];
+
+export function islandTotals() {
+  const total = totalPopulation();
+  return ISLANDS.map((island) => {
+    let pop = 0;
+    let area = 0;
+    for (const name of island.provinces) {
+      const found = PROVINCES.find((p) => p.name === name);
+      if (found) {
+        pop += found.pop;
+        area += found.area;
+      }
+    }
+    return {
+      name: island.name,
+      count: island.provinces.length,
+      pop,
+      area,
+      share: (pop / total) * 100,
+      density: Math.round((pop * 1000000) / area)
+    };
+  }).sort((a, b) => b.pop - a.pop);
 }
 
 export function formatNumber(n, decimals = 1) {

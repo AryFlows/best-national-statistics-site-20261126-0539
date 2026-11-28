@@ -20,6 +20,7 @@
       <a href="#kerja">Ketenagakerjaan</a>
       <a href="#miskin">Kemiskinan</a>
       <a href="#dagang">Perdagangan</a>
+      <a href="#pulau">Pulau</a>
       <a href="#provinsi">Provinsi</a>
       <a href="#sumber">Sumber</a>
     </nav>
@@ -28,22 +29,31 @@
 
 <main>
   <section class="hero" id="overview">
-    <div class="wrap">
-      <p class="eyebrow">Statistik nasional &middot; Indonesia &middot; diperbarui November 2026</p>
-      <h1>Indonesia dalam angka, <span>jelas dan terverifikasi.</span></h1>
-      <p class="lede">Frost Stats menyajikan angka-angka resmi Indonesia — dari jumlah penduduk sampai neraca dagang — dengan sumber dan tahun yang tercantum di setiap angka. Semua grafik digambar dari data di halaman ini; tidak ada angka yang diambil dari internet saat Anda membukanya.</p>
-      <div class="hero-facts">
-        <div><strong>281,6 jt</strong><span>penduduk (2024)</span></div>
-        <div><strong>5,03%</strong><span>pertumbuhan PDB (2024)</span></div>
-        <div><strong>1,57%</strong><span>inflasi (2024)</span></div>
-        <div><strong>8,57%</strong><span>tingkat kemiskinan (2024)</span></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Statistik nasional &middot; Indonesia &middot; diperbarui November 2026</p>
+        <h1>Indonesia dalam angka, <span>jelas dan terverifikasi.</span></h1>
+        <p class="lede">Frost Stats menyajikan angka-angka resmi Indonesia — dari jumlah penduduk sampai neraca dagang — dengan sumber dan tahun yang tercantum di setiap angka. Semua grafik digambar dari data di halaman ini; tidak ada angka yang diambil dari internet saat Anda membukanya.</p>
+        <div class="hero-facts">
+          <div><strong>281,6 jt</strong><span>penduduk (2024)</span></div>
+          <div><strong>5,03%</strong><span>pertumbuhan PDB (2024)</span></div>
+          <div><strong>1,57%</strong><span>inflasi (2024)</span></div>
+          <div><strong>8,57%</strong><span>tingkat kemiskinan (2024)</span></div>
+          <div><strong>US$264,7 M</strong><span>ekspor (2024)</span></div>
+          <div><strong>75,02</strong><span>IPM (2024)</span></div>
+        </div>
       </div>
+      <figure class="hero-chart card">
+        <figcaption><strong>Pertumbuhan PDB 2019–2024</strong><span class="source">Sumber: BPS — PDB Triwulanan</span></figcaption>
+        <canvas id="chart-hero-gdp" class="chart chart-hero" height="240" aria-label="Grafik batang pertumbuhan PDB"></canvas>
+        <p class="fine">Ekonomi tumbuh 5,03% pada 2024, setelah kontraksi 2,07% pada 2020 dan pulih 5,31% pada 2022.</p>
+      </figure>
     </div>
   </section>
 
   <section class="wrap section" aria-labelledby="ringkasan-title">
     <h2 id="ringkasan-title">Angka kunci 2024</h2>
-    <p class="section-intro">Sepuluh angka yang paling sering dicari tentang Indonesia, lengkap dengan perubahannya dari tahun sebelumnya.</p>
+    <p class="section-intro">Dua belas angka yang paling sering dicari tentang Indonesia, lengkap dengan perubahannya dari tahun sebelumnya.</p>
     <div class="stat-grid" id="stat-grid"></div>
   </section>
 
@@ -110,14 +120,20 @@
   <section class="wrap section" id="harga" aria-labelledby="harga-title">
     <h2 id="harga-title">Harga &amp; inflasi</h2>
     <p class="section-intro">Inflasi Desember 2024 tercatat 1,57 persen (year-on-year) — terendah dalam satu dekade — setelah sempat 5,51 persen pada 2022 saat harga energi global melonjak. Inflasi inti dan harga yang diatur pemerintah menjadi penjelas utama pergerakan ini.</p>
-    <div class="card">
-      <p class="chart-note">Grafik di bagian <a href="#ekonomi">Ekonomi</a> — tab “Inflasi” — menunjukkan inflasi tahunan 2019–2024. Angka ringkasnya:</p>
-      <dl class="fact-list">
-        <div><dt>Inflasi 2024</dt><dd><strong>1,57%</strong> (Desember, y-on-y) — BPS</dd></div>
-        <div><dt>Inflasi 2023</dt><dd><strong>2,61%</strong> — BPS</dd></div>
-        <div><dt>Tertinggi 6 tahun</dt><dd><strong>5,51%</strong> pada 2022 — BPS</dd></div>
-        <div><dt>Sasaran Bank Indonesia</dt><dd><strong>2,5% ± 1%</strong> untuk 2024 — Bank Indonesia</dd></div>
-      </dl>
+    <div class="grid-2">
+      <figure class="card">
+        <figcaption><strong>Inflasi tahunan 2019–2024 (%)</strong><span class="source">Sumber: BPS — Indeks Harga Konsumen</span></figcaption>
+        <canvas id="chart-inflation" class="chart" height="260" aria-label="Grafik batang inflasi tahunan"></canvas>
+      </figure>
+      <div class="card">
+        <h3>Angka ringkas</h3>
+        <dl class="fact-list">
+          <div><dt>Inflasi 2024</dt><dd><strong>1,57%</strong> (Desember, y-on-y) — BPS</dd></div>
+          <div><dt>Inflasi 2023</dt><dd><strong>2,61%</strong> — BPS</dd></div>
+          <div><dt>Tertinggi 6 tahun</dt><dd><strong>5,51%</strong> pada 2022 — BPS</dd></div>
+          <div><dt>Sasaran Bank Indonesia</dt><dd><strong>2,5% ± 1%</strong> untuk 2024 — Bank Indonesia</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -165,6 +181,11 @@
         </dl>
       </div>
     </div>
+    <figure class="card chart-wide">
+      <figcaption><strong>Tingkat kemiskinan 2019–2024 (%)</strong><span class="source">Sumber: BPS — Susenas (September)</span></figcaption>
+      <canvas id="chart-poverty" class="chart" height="260" aria-label="Grafik garis tingkat kemiskinan"></canvas>
+      <p class="fine">Kemiskinan naik ke 10,19% pada 2020 saat pandemi, lalu turun empat tahun beruntun ke 8,57% pada 2024 — level terendah dalam enam tahun ini.</p>
+    </figure>
   </section>
 
   <section class="wrap section" id="dagang" aria-labelledby="dagang-title">
@@ -184,6 +205,28 @@
       <h3>Komoditas ekspor terbesar 2024</h3>
       <ul class="export-list" id="export-list"></ul>
       <p class="fine">Sumber: BPS, Statistik Ekspor 2024. Tiongkok, Amerika Serikat, dan India adalah tiga pasar ekspor terbesar Indonesia.</p>
+    </div>
+    <figure class="card chart-wide">
+      <figcaption><strong>Ekspor vs impor 2019–2024 (miliar US$)</strong><span class="source">Sumber: BPS — Statistik Ekspor &amp; Impor</span></figcaption>
+      <p class="legend-inline"><span><i class="swatch" style="background:#0e7a6d"></i>Ekspor</span><span><i class="swatch" style="background:#2563a8"></i>Impor</span></p>
+      <canvas id="chart-trade" class="chart" height="300" aria-label="Grafik batang ekspor dan impor"></canvas>
+      <p class="fine">Neraca 2019 defisit US$3,6 miliar; 2020–2024 surplus setiap tahun — US$21,6 miliar (2020), US$35,4 miliar (2021), US$54,5 miliar (2022), US$36,9 miliar (2023), dan US$31,0 miliar (2024).</p>
+    </figure>
+  </section>
+
+  <section class="wrap section" id="pulau" aria-labelledby="pulau-title">
+    <h2 id="pulau-title">Penduduk menurut pulau</h2>
+    <p class="section-intro">Lebih dari separuh penduduk Indonesia tinggal di Jawa — 156,51 juta jiwa atau 55,8 persen dari total. Sumatera kedua dengan 61,08 juta jiwa. Angka tiap pulau dijumlahkan dari tabel 38 provinsi di bawah, jadi konsisten dengan perbandingan provinsi.</p>
+    <div class="grid-2">
+      <figure class="card">
+        <figcaption><strong>Penduduk per pulau, 2024 (juta jiwa)</strong><span class="source">Sumber: BPS — Proyeksi Penduduk 2024, dihitung dari data provinsi</span></figcaption>
+        <canvas id="chart-islands" class="chart" height="300" aria-label="Grafik batang penduduk per pulau"></canvas>
+      </figure>
+      <div class="card">
+        <h3>Tujuh gugus pulau</h3>
+        <dl class="fact-list" id="island-list"></dl>
+        <p class="fine">Pangsa dihitung terhadap total 280,47 juta jiwa (jumlah 38 provinsi). Jawa adalah pulau terpadat dan Papua yang paling jarang penduduknya — kepadatan tiap pulau tercantum di daftar.</p>
+      </div>
     </div>
   </section>
 
